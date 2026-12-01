@@ -14,12 +14,17 @@ The [release](https://github.com/matthewdeaves/SDL-1.2/releases) of
 `retro/panther-ppc-sdl5-fix` carries the built ppc slice, `SHA256SUMS`, and
 `setdepth-ppc`, the display-depth switcher used for the 16-bpp test.
 
-The ports' other slices don't come from this fork. x86_64 and i386 come from
-upstream QuakeSpasm's SDL-1.2 build, which already includes `61074e09`.
-arm64 is sdl12-compat `release-1.2.76` over SDL 2.32.4.
+| `retro/intel-sdk1010` | `retro/intel-sdk1010-base` | `retro/panther-ppc-sdl5-fix` plus upstream `7933032a` and `18bc4d1a` (the 8-bit palette code compiles out against a 10.9+ SDK), and `retro/build-intel-sdk1010.sh`. Builds the i386 (minos 10.4) and x86_64 (minos 10.6) slices against the real MacOSX10.10.sdk, so they carry an honest version load command for notarisation. No iconv (Tiger's libiconv is compat 5.0.0). |
+
+The ports' i386 and x86_64 slices come from `retro/intel-sdk1010` from
+QuakeSpasm 1.15.26, Quake II 2.16.2 and ioquake3 0.6.23 on. Earlier releases
+shipped upstream QuakeSpasm's SDL-1.2 Intel build, which has no version load
+command. arm64 is sdl12-compat `release-1.2.76` over SDL 2.32.4.
 
 Build (on a 10.7 Intel Mac with the 10.3.9 SDK):
-`sh retro/build-ppc-panther.sh <out.dylib> [install-name]`. Floor audit:
+`sh retro/build-ppc-panther.sh <out.dylib> [install-name]`. Intel slices (on a
+10.7 Intel Mac with Xcode 4.6.3 and `~/local/sdks/MacOSX10.10.sdk`):
+`sh retro/build-intel-sdk1010.sh <i386|x86_64> <out.dylib> [install-name]`. Floor audit:
 `scripts/weak-link-audit.sh <slice> 10.3 <MacOSX10.3.9.sdk>` from
 matthewdeaves/SDL.
 
